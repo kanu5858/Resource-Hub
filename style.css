@@ -81,7 +81,60 @@ footer {
 }
 a { color: var(--accent); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- Additions (themed with the same tokens) ---------- */
+
+/* Cards, callouts, quotes: unused by the page today, themed for later */
+.card,
+.callout,
+blockquote {
+  margin: 0 0 1rem;
+  padding: 1rem 1.25rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+.callout,
+blockquote { border-left: 4px solid var(--accent); }
+
+/* Code blocks */
+code, kbd, samp, pre {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--rule);
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+code, kbd, samp { padding: 0.1em 0.35em; }
+pre { margin: 0 0 1rem; padding: 0.75rem 1rem; overflow-x: auto; }
+pre code { padding: 0; border: 0; background: none; }
+
+hr { border: 0; border-top: 1px solid var(--rule); }
+
+/* Form controls (browser-drawn parts already follow color-scheme) */
+input, select, textarea, button {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+::placeholder { color: var(--muted); opacity: 1; }
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ---------- Print: always dark text on white, even if the device prefers dark ---------- */
 @media print {
+  :root {
+    --bg: #fff;
+    --surface: #f3f3f3;
+    --text: #000;
+    --muted: #333;
+    --rule: #bbb;
+    --accent: #1f6b3a;
+    color-scheme: light;
+  }
   body { background: #fff; color: #000; font-size: 11pt; }
   h2 { color: #000; }
 }
